@@ -1,0 +1,22 @@
+{% include 'admin/header.html' %}
+<main id="main" class="main">
+<div class="card">
+    <div class="card-body">
+      <h5 class="card-title">District Form</h5>
+
+      <!-- Vertical Form -->
+      <form method="post" action="{% url 'district_process' %}"class="row g-3">
+        {% csrf_token %}
+        <div class="col-12">
+          <label for="inputNanme4" class="form-label">District Name</label>
+          <input type="text" name="txtdistrict" class="form-control" id="inputNanme4">
+        </div>
+        
+          <button type="submit" class="btn btn-primary">Submit</button>
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </form><!-- Vertical Form -->
+
+    </div>
+  </div>
+  {% include 'admin/footer.html'%}

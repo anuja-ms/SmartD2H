@@ -1,0 +1,113 @@
+{% load static %}
+{% include 'admin/header.html' %}
+<br><br><br>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Package Payments</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        canvas {
+            display: block;
+            margin: 0 auto;
+            max-width: 800px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Monthly Package Payments</h1>
+    <canvas id="paymentChart" width="800" height="400"></canvas>
+
+    <script>
+        // Labels (Months)
+        const labels = {{ months|safe }}; // e.g., ["2023-01", "2023-02", "2023-03"]
+
+        // Datasets for each package
+        const datasets = [
+            {% for package, values in formatted_data.items %}
+            {
+                label: "{{ package }}",
+                data: {{ values|safe }},
+                borderColor: `rgba({{ forloop.counter0|add:100 }}, 99, 132, 1)`, // Unique colors
+                backgroundColor: `rgba({{ forloop.counter0|add:100 }}, 99, 132, 0.2)`,
+                borderWidth: 2,
+                pointBackgroundColor: `rgba({{ forloop.counter0|add:100 }}, 99, 132, 1)`,
+                pointBorderColor: "#fff",
+                tension: 0.4, // Smooth curve
+                fill: true // Fill the area below the line
+            },
+            {% endfor %}
+        ];
+
+        // Chart Configuration
+        const config = {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: datasets,
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: {
+                            font: {
+                                size: 14,
+                            }
+                        }
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                },
+                interaction: {
+                    mode: 'nearest',
+                    axis: 'x',
+                    intersect: false
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Months',
+                            font: {
+                                size: 16
+                            }
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Payment Amount',
+                            font: {
+                                size: 16
+                            }
+                        },
+                        beginAtZero: true
+                    }
+                }
+            }
+        };
+
+        // Render the Chart
+        const ctx = document.getElementById('paymentChart').getContext('2d');
+        new Chart(ctx, config);
+    </script>
+    
+</body>
+</html>
+{% include 'admin/footer.html' %}

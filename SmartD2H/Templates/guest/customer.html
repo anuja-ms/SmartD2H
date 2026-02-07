@@ -1,0 +1,174 @@
+{% load static %}
+{% include 'guest/header.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Registration Form</title>
+  <style>
+    /* Reset and Box Sizing */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #283e51, #4b79a1);
+      padding: 20px;
+      color: #333;
+    }
+
+    .card {
+      background: #ffffff;
+      margin: 30px auto;
+      padding: 40px;
+      max-width: 800px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-title {
+      font-size: 28px;
+      font-weight: bold;
+      color: #3b5998;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .form-label {
+      font-size: 16px;
+      font-weight: bold;
+      color: #555;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      transition: 0.3s ease;
+    }
+
+    .form-control:focus {
+      border-color: #3b5998;
+      box-shadow: 0 0 8px rgba(59, 89, 152, 0.3);
+      outline: none;
+    }
+
+    .btn {
+      width: 48%;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #4b79a1, #283e51);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(to right, #283e51, #4b79a1);
+    }
+
+    .btn-secondary {
+      background: #ddd;
+      color: #555;
+    }
+
+    .btn-secondary:hover {
+      background: #bbb;
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        padding: 20px;
+      }
+
+      .btn {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h5 class="card-title">Customer Registration Form</h5>
+
+    <form method="post" action="{% url 'customer_process' %}" enctype="multipart/form-data" onsubmit="return validateForm()">
+      {% csrf_token %}
+
+      <!-- Customer Name -->
+      <label for="inputText" class="form-label">Customer Name</label>
+      <input type="text" class="form-control" id="inputText" name="customername" required pattern="^[A-Z][a-zA-Z\s]*" title="First letter should be capitalized.">
+
+      <!-- Email -->
+      <label for="inputAddress" class="form-label">Email</label>
+      <input type="email" class="form-control" id="inputAddress" name="email" required>
+
+      <!-- Contact Number -->
+      <label for="inputContactNumber" class="form-label">Contact Number</label>
+      <input type="text" class="form-control" id="inputContactNumber" name="contactnumber" required pattern="^\d{10}$" title="Must contain exactly 10 digits.">
+
+      <!-- Aadhaar Number -->
+      <label for="inputAadhar" class="form-label">Aadhaar Number</label>
+      <input type="text" class="form-control" id="inputAadhar" name="aadharnumber" required pattern="^\d{12}$" title="Must contain exactly 12 digits.">
+
+      <!-- Smartcard Number -->
+      <label for="inputSmartcard" class="form-label">Smartcard Number</label>
+      <input type="text" class="form-control" id="inputSmartcard" name="smartcardnumber" required pattern="^\d{12}$" title="Must contain exactly 12 digits.">
+
+      <!-- Username -->
+      <label for="inputUsername" class="form-label">Username</label>
+      <input type="text" class="form-control" id="inputUsername" name="username" required>
+
+      <!-- Password -->
+      <label for="inputPassword" class="form-label">Password</label>
+      <input type="password" class="form-control" id="inputPassword" name="password" required>
+
+      <!-- Buttons -->
+      <div class="text-center">
+        <button type="submit" class="btn btn-primary">Register</button>
+        <button type="reset" class="btn btn-secondary">Reset</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function validateForm() {
+      const contactNumber = document.getElementById("inputContactNumber").value;
+      const aadharNumber = document.getElementById("inputAadhar").value;
+      const smartcardNumber = document.getElementById("inputSmartcard").value;
+
+      if (!/^\d{10}$/.test(contactNumber)) {
+        alert("Contact Number must contain exactly 10 digits.");
+        return false;
+      }
+
+      if (!/^\d{12}$/.test(aadharNumber)) {
+        alert("Aadhaar Number must contain exactly 12 digits.");
+        return false;
+      }
+
+      if (!/^\d{12}$/.test(smartcardNumber)) {
+        alert("Smartcard Number must contain exactly 12 digits.");
+        return false;
+      }
+
+      return true;
+    }
+  </script>
+</body>
+</html>
+
+{% include 'guest/footer.html' %}

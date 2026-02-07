@@ -1,0 +1,109 @@
+{% include 'admin/header.html' %}
+<main id="main" class="main">
+<div class="card">
+    <div class="card-body">
+      <h5 class="card-title text-center" style="font-family: 'Poppins', sans-serif; font-size: 2rem; color: #3639f3; text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);">
+        <b>List of Channels</b>
+      </h5>         
+      <div class="d-flex justify-content-end mb-3">
+        <button type="button"
+        onclick="showCustomAlert('Add', '{% url 'channel' %}')"
+        class="btn btn-primary"
+        style="display: inline-flex; align-items: center; gap: 5px; text-decoration: none; color: #05c5ff; padding: 10px 15px; border-radius: 5px; background-color:#3639f3; transition: background-color 0.3s ease; border: none;"
+        onmousedown="this.style.backgroundColor='#ffbc05'; this.style.color='white';"
+        onmouseover="this.style.backgroundColor='#05c5ff'; this.style.color='#3639f3';"
+        onmouseout="this.style.backgroundColor='#3639f3'; this.style.color='#05c5ff';">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2a1 1 0 0 1 1 1v8h8a1 1 0 0 1 0 2h-8v8a1 1 0 0 1-2 0v-8H3a1 1 0 0 1 0-2h8V3a1 1 0 0 1 1-1z"></path>
+    </svg>
+    <b>ADD MORE</b>
+</button>
+
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">Sl.no</th>
+            <th scope="col">Channel Name</th>
+            <th scope="col">Language</th>
+            <th scope="col">Logo</th>
+            <th scope="col">Edit</th>
+            <th scope="col">Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+            {% for p in channel %}
+          <tr>
+            <th scope="row">{{ forloop.counter }}</th>
+            <td>{{ p.channelname }}</td>
+            <td>{{ p.language }}</td>
+            <td><img src="/images/{{ p.logo }}" style="width:100px;height:60px;"></td>
+            <td>
+              <a href="javascript:void(0)"
+                 onclick="showCustomAlert('Edit', '{% url 'editchannel' id=p.channelid %}')"
+                 class="btn btn-info"
+                 style="display: inline-flex; align-items: center; gap: 5px; text-decoration: none;color: #fdfdfd; background-color: #331991 ;#3639f3 transition: background-color 0.3s ease; border: none;"
+                 onmousedown="this.style.backgroundColor='#128612'; this.style.color='white';"
+                 onmouseover="this.style.backgroundColor='#9e6dec'; this.style.color='#331991';"
+                 onmouseout="this.style.backgroundColor='#331991'; this.style.color='#fdfdfd';">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M19.06,2.94a1.5,1.5,0,0,0-2.12,0L8.47,11.41a1,1,0,0,0-.26.45L7,15.52a1,1,0,0,0,1.28,1.28l3.66-1.21a1,1,0,0,0,.45-.26L21.06,7.06A1.5,1.5,0,0,0,19.06,2.94ZM17.66,8.88l-1.28,1.28-2.83-2.83,1.28-1.28Zm-3.9,3.9L8.5,18.05,6.22,17.77l.28-2.28,5.26-5.26Z"></path>
+                      <rect width="14" height="2" x="5" y="19" rx="1"></rect>
+                  </svg>
+                  <b>EDIT</b>
+              </a>
+          </td>
+            <td>
+              <a href="javascript:void(0)" 
+                 onclick="showCustomAlert('Delete', '{% url 'deletechannel' channelid=p.channelid %}')" 
+                 class="btn btn-danger" 
+                 style="display: inline-flex; align-items: center; gap: 5px; text-decoration: none; color: white;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M9,3V4H4V6H5V19a2,2,0,0,0,2,2H17a2,2,0,0,0,2-2V6h1V4H15V3ZM7,6H17V19H7ZM9,8v9H11V8Zm4,0v9h2V8Z"></path>
+                  </svg>
+                 <b> DELETE</b>
+              </a>
+            </td>
+          </tr>       
+          {% endfor %} 
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Custom Alert Modal -->
+  <div id="customAlertModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 1000;">
+      <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; padding: 20px; width: 400px; text-align: center; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);">
+          <h4 id="customAlertMessage" style="font-family: 'Poppins', sans-serif; color: #080101;">Do you want to proceed?</h4>
+          <div style="margin-top: 20px;">
+              <a id="customAlertConfirm" href="#" class="btn btn-primary">Yes</a>
+              <button onclick="hideCustomAlert()" class="btn btn-danger">No</button>
+          </div>
+      </div>
+  </div>
+
+  <script>
+    // JavaScript for Custom Alert Box
+    function showCustomAlert(action, url) {
+        let message = '';
+        
+        if (action === 'Edit') {
+            message = 'Do you want to Edit this channel?';
+        } else if (action === 'Delete') {
+            message = 'Do you want to Delete this channel?';
+        } else if (action === 'Add') {
+            message = 'Do you want to Add a new channel?';  // Custom message for Add action
+        }
+
+        document.getElementById('customAlertMessage').innerText = message;
+        document.getElementById('customAlertConfirm').setAttribute('href', url);
+        document.getElementById('customAlertModal').style.display = 'block';
+    }
+
+    function hideCustomAlert() {
+        document.getElementById('customAlertModal').style.display = 'none';
+    }
+</script>
+
+{% include 'admin/footer.html' %}

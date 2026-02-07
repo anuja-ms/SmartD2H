@@ -1,0 +1,120 @@
+{% include 'admin/header.html' %}
+<main id="main" class="main">
+  <div class="card">
+    <div class="card-body">
+        <h5 class="card-title text-center" style="font-family: 'Poppins', sans-serif; font-size: 2rem; color: #3639f3; text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);">
+          <b>List of Channels in Packages</b>
+        </h5>    
+        <div class="d-flex justify-content-end mb-3">
+          <button type="button"
+          onclick="showCustomAlert('Add', '{% url 'packagechannel' %}')"
+          class="btn btn-primary"
+          style="display: inline-flex; align-items: center; gap: 5px; text-decoration: none; color: #05c5ff; padding: 10px 15px; border-radius: 5px; background-color:#3639f3; transition: background-color 0.3s ease; border: none;"
+          onmousedown="this.style.backgroundColor='#ffbc05'; this.style.color='white';"
+          onmouseover="this.style.backgroundColor='#05c5ff'; this.style.color='#3639f3';"
+          onmouseout="this.style.backgroundColor='#3639f3'; this.style.color='#05c5ff';">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2a1 1 0 0 1 1 1v8h8a1 1 0 0 1 0 2h-8v8a1 1 0 0 1-2 0v-8H3a1 1 0 0 1 0-2h8V3a1 1 0 0 1 1-1z"></path>
+      </svg>
+      <b>ADD MORE</b>
+  </button>
+        </div>
+
+      <!-- Dropdown to filter package by selecting a package -->
+      <form method="GET" action="">
+        <div class="form-group">
+          <label for="packageid"><b>Package Name</b></label>
+          <select name="packageid" id="packageid" class="form-control">
+            <option value="">------Select Package------</option>
+            {% for p in packages %}
+              <option value="{{ p.packageid }}" {% if p.packageid == selected_package_id %}selected{% endif %}>
+                {{ p.packagename }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        
+        <!-- Change button type to 'submit' -->
+        <button type="submit" class="btn btn-primary"
+        style="display: inline-flex; align-items: center; gap: 5px; text-decoration: none; color: #05c5ff; padding: 10px 15px; border-radius: 5px; background-color:#3639f3; transition: background-color 0.3s ease; border: none;"
+        onmousedown="this.style.backgroundColor='#ffbc05'; this.style.color='white';"
+        onmouseover="this.style.backgroundColor='#05c5ff'; this.style.color='#3639f3';"
+        onmouseout="this.style.backgroundColor='#3639f3'; this.style.color='#05c5ff';">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M3 5a1 1 0 0 1 1-1h16a1 1 0 0 1 .707 1.707L15 11.414V18a1 1 0 0 1-.553.894l-4 2A1 1 0 0 1 9 20v-8.586L3.293 5.707A1 1 0 0 1 3 5z"></path>
+    </svg>
+    <b>FILTER</b>
+</button>
+
+      </form>
+
+      <br>
+
+      <!-- Table displaying the filtered package channels -->
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">Sl.no</th>
+            <th scope="col">Package Name</th>
+            <th scope="col">Channel Name</th>
+            <th scope="col">Channel Logo</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in pack %}
+            <tr>
+              <th scope="row">{{ forloop.counter }}</th>
+              <td>{{ p.packageid.packagename }}</td>
+              <td>{{ p.channelid.channelname }}</td>
+              <td><img src="/images/{{ p.channelid.logo }}" style="width:100px;height:60px;"></td>
+              <td>
+                <a href="javascript:void(0)" 
+                   onclick="showCustomAlert('Delete', '{% url 'deletepackagechannel' packagechannelid=p.packagechannelid %}')" 
+                   class="btn btn-danger" 
+                   style="display: inline-flex; align-items: center; gap: 5px; text-decoration: none; color: white;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M9,3V4H4V6H5V19a2,2,0,0,0,2,2H17a2,2,0,0,0,2-2V6h1V4H15V3ZM7,6H17V19H7ZM9,8v9H11V8Zm4,0v9h2V8Z"></path>
+                    </svg>
+                   <b> DELETE</b>
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<div id="customAlertModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 1000;">
+  <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; padding: 20px; width: 400px; text-align: center; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);">
+      <h4 id="customAlertMessage" style="font-family: 'Poppins', sans-serif; color: #110a0a;">Do you want to proceed?</h4>
+      <div style="margin-top: 20px;">
+          <a id="customAlertConfirm" href="#" class="btn btn-primary">Yes</a>
+          <button onclick="hideCustomAlert()" class="btn btn-danger">No</button>
+      </div>
+  </div>
+</div>
+
+<script>
+// JavaScript for Custom Alert Box
+function showCustomAlert(action, url) {
+    let message = '';
+    
+    if (action === 'Delete') {
+        message = 'Do you want to Delete this channel from the package?';
+    } else if (action === 'Add') {
+        message = 'Do you want to Add a new channels in packages?';  // Custom message for Add action
+    }
+
+    document.getElementById('customAlertMessage').innerText = message;
+    document.getElementById('customAlertConfirm').setAttribute('href', url);
+    document.getElementById('customAlertModal').style.display = 'block';
+}
+
+function hideCustomAlert() {
+    document.getElementById('customAlertModal').style.display = 'none';
+}
+</script>
+{% include 'admin/footer.html' %}

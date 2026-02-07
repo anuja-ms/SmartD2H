@@ -1,0 +1,37 @@
+{% include 'customer/header.html' %}
+
+<main id="main" class="main">
+<div class="card">
+    <div class="card-body" width="50px"style="background-color: black;">
+      <br><br>
+      <h5 class="card-title">BILLS Table</h5>
+
+      <!-- Default Table -->
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">Sl.no</th>
+            <th scope="col">Name</th>
+            <th scope="col">Date</th>
+            <th scope="col">Link</th>
+          </tr>
+        </thead>
+        <tbody>
+            {% for p in payment %}
+          <tr>
+            <th scope="row">{{ forloop.counter }}</th>
+            <td>{{ p.rechargeid.customerid.customername}}</td>
+            <td>{{ p.paydate}}</td>
+            <td><a href="{% url 'bill' id=p.paymentid %}"
+              >viewbill</a></td>
+          </tr>       
+          {% endfor %} 
+            
+        </tbody>
+      </table>
+      <!-- End Default Table Example -->
+    </div>
+  </div>
+<br><br><br><br><br><br>
+  
+  {% include 'customer/footer.html' %}

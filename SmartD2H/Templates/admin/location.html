@@ -1,0 +1,28 @@
+{% load static %}
+{% include 'admin/header.html' %}
+<main id="main" class="main">
+    <div class="card">
+        <div class="card-body">
+               <table class="table">
+                <thead>
+            <form action="{% url 'location_process' %}" method="POST">
+                {% csrf_token %}
+                <tr>
+                    <th>District Name</th>
+                    <td><select name="districtid">
+                        <option value="">Select District</option>
+                        {% for d in districts%}
+                        <option value="{{d.districtid}}">{{d.districtname}}</option>
+                        {% endfor %}
+                    </td>
+                    </tr>
+                    <tr><th>Location Name</th><td><input type="text" name="locationname" class="form-control"></td></tr>
+                    <tr><th></th><td><button type="submit" class="btn btn-primary">Add</button></td></tr>
+            </form>
+            </thead>
+               </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% include 'admin/footer.html' %}

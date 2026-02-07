@@ -1,0 +1,65 @@
+{% include 'admin/header.html' %}
+{% load static %}
+<script src="{% static 'admin/jquery-3.7.1.min.js' %}"></script>
+<script>
+    $(document).ready(function() {
+      //  alert('haii');
+     $.ajaxSetup({
+        headers: { "X-CSRFToken": '{{csrf_token}}' }
+      });
+      $('#districtid').change(function () {
+        var districtid = $(this).val();
+          //alert(district);
+        $.ajax({
+          type: "POST",
+          url: '{% url "filllocation" %}',
+          data: { did: districtid },
+          dataType: "json",
+          success: function (data) {
+            $('#locations').empty();
+              //alert("test");
+              s = 1;
+              $.each(data, function (key, val) {
+              var id=val.locationid;
+              var deleteurl='{% url "deletelocation" 0 %}'.replace('0', id);
+              var row = '<tr> <td>' + s++ + '</td>' +
+                              '<td>' + val.locationname + '</td>'+
+                              '<td class="text-danger"><a href="' + deleteurl + '">Delete</a></td>'+
+                        '</tr>';
+                        // <a href="' + deleteurl + '">Delete</a>
+              $('#locations').append(row);
+          });
+          }
+        });
+      });
+    });
+    </script>
+  
+<main id="main" class="main">
+<div class="card">
+    <div class="card-body">
+      <h5 class="card-title">Location Table</h5>
+
+      <!-- Default Table -->
+       <select name="districtid" id="districtid" class="form-control">
+        <option value="">Select District</option>
+        {% for d in districts%}
+        <option value="{{d.districtid}}">{{d.districtname}}</option>
+        {% endfor %}
+        </select><br>
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">Sl.no</th>
+            <th scope="col">Location Name</th>
+            
+          </tr>
+        </thead>
+        <tbody id="locations">
+           
+        </tbody>
+      </table>
+      <!-- End Default Table Example -->
+    </div>
+  </div>
+  {% include 'admin/footer.html' %}

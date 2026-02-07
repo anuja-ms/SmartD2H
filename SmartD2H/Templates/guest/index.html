@@ -1,0 +1,88 @@
+{% load static %}
+{% include 'guest/header.html' %}
+  <main class="main">
+    <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background">
+      <img src="/images/background.jpg" alt="" data-aos="fade-in">
+      <div class="container d-flex flex-column align-items-center">
+        <h2 data-aos="fade-up" data-aos-delay="100">PLAN. RECHARGE. ENTERTAIN.</h2>
+        <p data-aos="fade-up" data-aos-delay="200">  Explore and choose from a variety of D2H packages with flexible options to suit your entertainmenT</p>
+        <div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">
+          <a href="#portfolio" class="btn-get-started">PACKAGES</a>
+        </div>
+      </div>
+    </section><!-- /Hero Section -->
+    <!-- Portfolio Section -->
+  <section id="portfolio" class="portfolio section">
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+      <h2>Packages</h2>
+      <p>CHECK OUR PACKAGES</p>
+    </div>
+    <!-- End Section Title -->
+    <div class="container">
+      <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+        <div class="row gy-4 isotope-container justify-content-center" data-aos="fade-up" data-aos-delay="200">
+          {% for pack in package %}
+          <div class="col-lg-3 col-md-4 portfolio-item isotope-item filter-app">
+            <div
+              class="portfolio-content h-100"
+              style="
+                border: 1px solid #ddd; 
+                border-radius: 8px; 
+                padding: 20px; 
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+                text-align: center; 
+                height: 700px; /* Increased height */
+                width: 250px; /* Slightly increased width */
+                margin: auto;
+                background-color: #f9f9f9;
+                transition: background-color 0.3s ease, transform 0.3s ease;">
+              <h4 style="font-size: 1.8rem; margin-bottom: 10px;">₹{{ pack.amount }}</h4>
+              <p style="font-size: 1.2rem; color: #555;">{{ pack.packagename }} <br> Valid for {{ pack.days }} days</p>
+              <div style="margin-top: 20px;">
+                <a href="{% url 'viewpackagechannel' id=pack.packageid %}"
+                  class="btn btn-primary text-white rounded-pill py-2 px-4"
+                  style="margin: 10px 0; width: 100%; text-decoration: none; background-color: #6c63ff; border: none;">Channels in this Pack</a>
+                <a href="{% url 'login' %}" onclick="return confirm('You have to login to continue')"
+                  class="btn btn-primary text-white rounded-pill py-2 px-4"
+                  style="width: 100%; text-decoration: none; background-color: #6c63ff; border: none;">Recharge Now</a>
+              </div>
+            </div>
+          </div>
+
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+    
+  {% include 'guest/footer.html' %}
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <!-- Preloader -->
+  <div id="preloader"></div>
+  <!-- Vendor JS Files -->
+  <script src="{% static 'guest/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'guest/assets/vendor/php-email-form/validate.js' %}"></script>
+  <script src="{% static 'guest/assets/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'guest/assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'guest/assets/vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'guest/assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+  <script src="{% static 'guest/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js' %}"></script>
+  <script src="{% static 'guest/assets/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+  <!-- Main JS File -->
+  <script src="{% static 'guest/assets/js/main.js' %}"></script>
+</body>
+<style>
+ 
+
+.portfolio-info h4 {
+    margin: 0;               /* Remove default margin */
+    margin-top: 60px;        /* Adjust this value to move the text slightly lower or higher */
+}
+
+
+</style>
+
+</html>

@@ -1,0 +1,123 @@
+{% load static %}
+{% include 'customer/header.html' %}
+<br><br><br>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complaint Form</title>
+  <style>
+    /* Basic reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #2C3E50;
+      padding: 30px;
+    }
+
+    /* Card styling */
+    .card {
+      margin: 30px auto;
+      padding: 40px;
+      max-width: 800px;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-title {
+      font-size: 28px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    /* Form styling */
+    .form-label {
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      padding: 15px;
+      width: 100%;
+      font-size: 16px;
+      margin-bottom: 20px;
+      transition: border-color 0.3s;
+    }
+
+    .form-control:focus {
+      border-color: #4CAF50;
+      outline: none;
+    }
+
+    /* Button styling */
+    .btn {
+      padding: 14px 30px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      max-width: 200px;
+      margin-top: 20px;
+    }
+
+    .btn-primary {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .card {
+        padding: 20px;
+        margin: 10px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h5 class="card-title">Complaint Form</h5>
+    <form method="post" action="{% url 'complaintprocess' %}">
+      {% csrf_token %}
+      <!-- Complaint Field -->
+      <div class="row">
+        <label for="complaint" class="form-label col-sm-3">Your Complaint</label>
+        <div class="col-sm-9">
+          <textarea class="form-control" id="complaint"  name="complaint" rows="6"  
+          placeholder="Describe your issue in detail..."  required></textarea>
+        </div>
+      </div>
+      <!-- Submission Button -->
+      <div class="row">
+        <div class="col-sm-12 text-center">
+          <button type="submit" class="btn btn-primary">Submit Complaint</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
+{% include 'customer/footer.html' %}

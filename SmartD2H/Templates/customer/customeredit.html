@@ -1,0 +1,45 @@
+{% include 'customer/header.html' %}
+
+<main id="main" class="main" style="background: linear-gradient(to right, #283e51, #4b79a1); min-height: 100vh; display: flex; justify-content: center; align-items: center; color: white; padding: 20px;">
+  <div class="card" style="width: 700px; border-radius: 15px; background-color: #ffffff; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2); padding: 20px;">
+    <div class="card-body">
+      <h5 class="card-title text-center" style="font-family: 'Poppins', sans-serif; font-size: 26px; font-weight: bold; color: #343a40; margin-bottom: 20px;">
+        <b>Edit Profile</b>
+      </h5>
+      <!-- Vertical Form -->
+      <form method="post" action="{% url 'customeredit' customer.customerid %}" class="row g-3">
+        {% csrf_token %}
+        <div class="col-12">
+          <label for="inputName" class="form-label" style="font-weight: bold; color: #495057;">Name</label>
+          <input type="text" name="txtcustomer" class="form-control" id="inputName" value="{{customer.customername}}">
+        </div>
+        <div class="col-12">
+          <label for="inputEmail" class="form-label" style="font-weight: bold; color: #495057;">Email</label>
+          <input type="email" name="txtemail" class="form-control" id="inputEmail" value="{{customer.email}}">
+        </div>
+        <div class="col-12">
+          <label for="inputContact" class="form-label" style="font-weight: bold; color: #495057;">Contact No</label>
+          <input type="number" name="txtcontact" class="form-control" id="inputContact" value="{{customer.contactnumber}}">
+        </div>
+        <div class="col-12">
+          <label for="inputAadhar" class="form-label" style="font-weight: bold; color: #495057;">Aadhar No</label>
+          <input type="text" name="txtaadhar" class="form-control" id="inputAadhar" value="{{customer.aadharnumber}}">
+        </div>
+        <div class="col-12">
+          <label for="inputSmartcard" class="form-label" style="font-weight: bold; color: #495057;">Smartcard No</label>
+          <input type="text" name="txtsmartcard" class="form-control" id="inputSmartcard" value="{{customer.smartcardnumber}}">
+        </div>
+        <div class="text-center">
+          <div class="d-flex justify-content-center mt-4">
+            <!-- <a href="{% url 'viewpackage' %}" class="btn btn-primary" style="padding: 10px 20px; border-radius: 50px; font-weight: bold; margin-right: 10px;">Go Back</a> -->
+            <button type="submit" class="btn btn-success" style="padding: 10px 20px; border-radius: 50px; font-weight: bold; margin-right: 10px;">Update</button>
+            <button type="reset" class="btn btn-secondary" style="padding: 10px 20px; border-radius: 50px; font-weight: bold;">Reset</button>
+          </div>
+        </div>
+      </form>
+      <!-- Vertical Form -->
+    </div>
+  </div>
+</main>
+  {% include 'customer/footer.html' %}
+

@@ -1,0 +1,194 @@
+{% include 'customer/header.html' %}
+<br><br><br>
+<main id="main" class="main">
+  <div class="card shadow-lg rounded-4">
+    <div class="card-body">
+      <h5 class="card-title text-center text-primary mb-4">Recharge Details</h5>
+      <form method="post" action="" class="row g-3">
+        {% csrf_token %}
+        <div class="col-12">
+          <label for="inputName4" class="form-label">Customer Name</label>
+          <input type="text" value="{{cus.customername}}" name="txtcustomer" class="form-control" id="inputName4" readonly>
+        </div>
+
+        <div class="col-12">
+          <label for="inputPackage4" class="form-label">Package</label>
+          <input type="text" value="{{package.packagename}}" name="txtpackage" class="form-control" id="inputPackage4" readonly>
+        </div>
+
+        <div class="col-12">
+          <label for="inputDays4" class="form-label">Number of days</label>
+          <input type="number" value="{{package.days}}" name="days" class="form-control" id="inputDays4" readonly>
+        </div>
+
+        <div class="col-12">
+          <label for="inputAmount4" class="form-label">Amount</label>
+          <input type="number" value="{{package.amount}}" name="amount" class="form-control" id="inputAmount4" readonly>
+        </div>
+
+        <div class="col-12">
+          <label for="inputEndDate" class="form-label">End Date</label>
+          <input type="date" name="enddate" class="form-control"  id="inputEndDate" readonly>
+        </div>
+
+        <div class="text-center mt-4">
+          <a href="{% url 'payment' id=package.packageid %}" class="btn btn-success px-4 py-2">Proceed to Pay</a>
+          <!-- <a href="{% url 'customerhome' %}" class="btn btn-success px-4 py-2">Go Back</a> -->
+        </div>
+      </form>
+    </div>
+  </div>
+  {% include 'customer/footer.html' %}
+
+  <style>
+    /* Base reset and universal styling */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: black;
+      padding: 40px 20px;
+    }
+
+    .go-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: red;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 12px 24px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+
+  .go-back-btn:hover {
+    background-color: #ff4040;
+    transform: translateY(-2px);
+  }
+
+  .go-back-btn span {
+    margin-right: 8px;
+    font-size: 18px;
+  }
+
+    /* Card design */
+    .card {
+      max-width: 800px;
+      margin: auto;
+      border-radius: 10px;
+      padding: 30px;
+      background-color: white;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-title {
+      font-size: 26px;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    /* Form controls */
+    .form-control {
+      border-radius: 8px;
+      padding: 15px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-control:focus {
+      border-color: #1abc9c;
+      outline: none;
+    }
+
+    .form-label {
+      font-size: 16px;
+      font-weight: 500;
+      color: blue;
+      margin-bottom: 10px;
+    }
+
+    /* Button styling */
+    .btn {
+      font-size: 16px;
+      font-weight: 500;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+
+    .btn-success {
+      background-color: #27ae60;
+      color: white;
+      border: none;
+    }
+
+    .btn-success:hover {
+      background-color: #2ecc71;
+    }
+
+    .btn-outline-secondary {
+      border-color: #ccc;
+      color: #34495e;
+    }
+
+    .btn-outline-secondary:hover {
+      background-color: #f0f0f0;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .card {
+        padding: 20px;
+      }
+    }
+
+  </style>
+
+  <script>
+    // Function to add days to the current date
+    function addDaysToDate(startDate, days) {
+      const result = new Date(startDate);
+      result.setDate(result.getDate() + days);
+      return result;
+    }
+
+    // Function to update end date when days input changes
+    function updateEndDate() {
+      const daysInput = document.getElementById("inputDays4");
+      const endDateInput = document.getElementById("inputEndDate");
+
+      // Get the current date
+      const currentDate = new Date();
+
+      // Get the number of days from the input
+      const days = parseInt(daysInput.value);
+
+      // If the days input is a valid number, calculate and set the end date
+      if (!isNaN(days) && days > 0) {
+        const endDate = addDaysToDate(currentDate, days);
+        // Format the date to YYYY-MM-DD
+        const formattedDate = endDate.toISOString().split("T")[0];
+        endDateInput.value = formattedDate;
+      }
+    }
+
+    // Listen for changes in the number of days input
+    document.getElementById("inputDays4").addEventListener("input", updateEndDate);
+
+    // Optionally, set the default end date when the page loads
+    window.addEventListener('load', updateEndDate);
+  </script>
+
+</main>

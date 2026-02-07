@@ -1,0 +1,31 @@
+{% include 'admin/header.html' %}
+<main id="main" class="main">
+<div class="card">
+    <div class="card-body">
+      <h5 class="card-title">Default Table</h5>
+
+      <!-- Default Table -->
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">Sl.no</th>
+            <th scope="col">District Name</th>
+          </tr>
+        </thead>
+        <tbody>
+            {% for district in district %}
+          <tr>
+            <th scope="row">{{ forloop.counter }}</th>
+            <td>{{ district.districtname}}</td>
+            <td><a href="{% url 'deletedistrict' districtid=district.districtid %}"
+              onclick="return confirm('Do you want to Delete?')"
+              class="btn btn-danger">Delete</a></td>
+          </tr>       
+          {% endfor %} 
+            
+        </tbody>
+      </table>
+      <!-- End Default Table Example -->
+    </div>
+  </div>
+  {% include 'admin/footer.html' %}

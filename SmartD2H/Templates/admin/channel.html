@@ -1,0 +1,129 @@
+{% include 'admin/header.html' %}
+<main id="main" class="main">
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title text-center" style="font-family: 'Poppins', sans-serif; font-size: 2rem; color: #3639f3; text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);">
+        <b>Add New Channels</b>
+      </h5>
+      <div class="d-flex justify-content-end mb-3">
+        <!-- View All Button -->
+        <button type="button"
+          onclick="showCustomAlert('view', '{% url 'viewchannel' %}')"
+          class="btn btn-primary"
+          style="display: inline-flex; align-items: center; gap: 5px; text-decoration: none; color: #05c5ff; padding: 10px 15px; border-radius: 5px; background-color:#3639f3; transition: background-color 0.3s ease; border: none;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 4.5C7.305 4.5 3.562 7.065 2 12c1.562 4.935 5.305 7.5 10 7.5s8.438-2.565 10-7.5c-1.562-4.935-5.305-7.5-10-7.5zm0 13.5c-4.063 0-7.5-2.437-9-6 1.5-3.563 4.937-6 9-6s7.5 2.437 9 6c-1.5 3.563-4.937 6-9 6zm0-9a3 3 0 1 0 3 3 3 3 0 0 0-3-3zm0 5a2 2 0 1 1 2-2 2 2 0 0 1-2 2z"></path>
+          </svg>
+          <b>VIEW ALL</b>
+        </button>
+      </div>
+      <!-- Form Content -->
+      <form id="channelForm" method="post" action="{% url 'channel_process' %}" class="row g-3" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="col-12">
+          <label for="inputNanme4" class="form-label">Channel Name</label>
+          <input type="text" name="txtchannel" class="form-control" id="inputNanme4" required pattern="^[A-Z][a-zA-Z\s]*" title="First letter should be capitalized.">
+          <div id="channelNameAlert" style="color: red; display: none;">Please enter a valid channel name starting with a capital letter.</div>
+        </div>
+        <div class="col-12">
+          <label for="inputlanguage4" class="form-label">Language</label>
+          <input type="text" name="txtlanguage" class="form-control" id="inputlanguage4" required>
+          <div id="languageAlert" style="color: red; display: none;">Please enter a valid language.</div>
+        </div>
+        <div class="col-12">
+          <label for="inputlogo4" class="form-label">Logo</label>
+          <input type="file" name="txtlogo" class="form-control" id="inputlogo4" required>
+          <div id="logoAlert" style="color: red; display: none;">Please upload a logo file.</div>
+        </div>
+        <div class="text-center">
+          <button type="button"
+            onclick="showSubmitAlert()"
+            class="btn btn-primary"
+            style="display: inline-flex; align-items: center; gap: 5px; text-decoration: none; color: #05c5ff; padding: 10px 15px; border-radius: 5px; background-color:#3639f3; transition: background-color 0.3s ease; border: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M9 16.2l-3.5-3.5L4 14.3 9 19.3 20 8.3l-1.5-1.5z"></path>
+            </svg>
+            <b>SUBMIT</b>
+          </button>
+          <button type="reset"
+               class="btn btn-primary"
+               style="display: inline-flex; align-items: center; gap: 5px; text-decoration: none; color: #05c5ff; padding: 10px 15px; border-radius: 5px; background-color:#3639f3; transition: background-color 0.3s ease; border: none;">
+               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c4.41 0 8.14-2.86 9.44-6.9h-2.18c-1.11 3.03-4.08 5.2-7.26 5.2-4.41 0-8-3.59-8-8s3.59-8 8-8c3.74 0 6.85 2.55 7.74 6h-5.24l4.58 4.58 0.03-0.03 4.58-4.58h-6.36C20 6.48 16.62 2 12 2z"></path>
+               </svg>
+               <b>RESET</b>
+           </button>
+        </div>
+        
+      </form>
+    </div>
+  </div>
+
+  <div id="customAlertModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 1000;">
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; padding: 20px; width: 400px; text-align: center; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);">
+        <h4 id="customAlertMessage" style="font-family: 'Poppins', sans-serif; color: #0a0101;">Do you want to proceed?</h4>
+        <div style="margin-top: 20px;">
+            <a id="customAlertConfirm" href="#" class="btn btn-primary">Yes</a>
+            <button onclick="hideCustomAlert()" class="btn btn-danger">No</button>
+        </div>
+    </div>
+  </div>
+
+  <script>
+    // JavaScript for Custom Alerts
+    function showCustomAlert(action, url) {
+      const message = action === 'view' ? 'Do you want to View all channels?' : 'Action not defined.';
+      document.getElementById('customAlertMessage').innerText = message;
+      document.getElementById('customAlertConfirm').setAttribute('href', url);
+      document.getElementById('customAlertModal').style.display = 'block';
+    }
+
+    function hideCustomAlert() {
+      document.getElementById('customAlertModal').style.display = 'none';
+    }
+
+    function showSubmitAlert() {
+      const channelName = document.getElementById('inputNanme4');
+      const language = document.getElementById('inputlanguage4');
+      const logo = document.getElementById('inputlogo4');
+      let formValid = true;
+
+      // Reset previous error messages
+      document.getElementById('channelNameAlert').style.display = 'none';
+      document.getElementById('languageAlert').style.display = 'none';
+      document.getElementById('logoAlert').style.display = 'none';
+
+      // Validation for Channel Name
+      if (!channelName.checkValidity()) {
+        document.getElementById('channelNameAlert').style.display = 'block';
+        formValid = false;
+      }
+
+      // Validation for Language
+      if (!language.checkValidity()) {
+        document.getElementById('languageAlert').style.display = 'block';
+        formValid = false;
+      }
+
+      // Validation for Logo
+      if (!logo.checkValidity()) {
+        document.getElementById('logoAlert').style.display = 'block';
+        formValid = false;
+      }
+
+      if (formValid) {
+        document.getElementById('customAlertMessage').innerText = 'Do you want to Submit this Package?';
+        document.getElementById('customAlertConfirm').setAttribute('onclick', 'submitForm()');
+        document.getElementById('customAlertModal').style.display = 'block';
+      } else {
+        // Prevent form submission if invalid
+        return false;
+      }
+    }
+
+    function submitForm() {
+      document.getElementById('channelForm').submit();
+    }
+  </script>
+</main>
+{% include 'admin/footer.html' %}

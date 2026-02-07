@@ -1,0 +1,165 @@
+{% load static %}
+{% include 'admin/header.html' %}
+
+<main id="main" class="main">
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title text-center" style="font-family: 'Poppins', sans-serif; font-size: 2rem; color: #3639f3; text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);">
+                <b>Add Channels in Package</b>
+            </h5>
+            <div class="d-flex justify-content-end mb-3">
+                <button type="button"
+                    onclick="showCustomAlert('view', '{% url 'viewpackagechannel' %}')"
+                    class="btn btn-primary"
+                    style="display: inline-flex; align-items: center; gap: 5px; text-decoration: none; color: #05c5ff; padding: 10px 15px; border-radius: 5px; background-color:#3639f3; transition: background-color 0.3s ease; border: none;"
+                    onmousedown="this.style.backgroundColor='#f39b36'; this.style.color='white';"
+                    onmouseover="this.style.backgroundColor='#05c5ff'; this.style.color='#3639f3';"
+                    onmouseout="this.style.backgroundColor='#3639f3'; this.style.color='#05c5ff';">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 4.5C7.305 4.5 3.562 7.065 2 12c1.562 4.935 5.305 7.5 10 7.5s8.438-2.565 10-7.5c-1.562-4.935-5.305-7.5-10-7.5zm0 13.5c-4.063 0-7.5-2.437-9-6 1.5-3.563 4.937-6 9-6s7.5 2.437 9 6c-1.5 3.563-4.937 6-9 6zm0-9a3 3 0 1 0 3 3 3 3 0 0 0-3-3zm0 5a2 2 0 1 1 2-2 2 2 0 0 1-2 2z"></path>
+                    </svg>
+                    <b>VIEW All</b>
+                </button>
+            </div>
+            
+            <form method="POST" action="{% url 'packagechannel_process' %}" class="row g-3" id="packageForm">
+                {% csrf_token %}
+                <table class="table">
+                    <tr>
+                        <th>Package Name</th>
+                        <td>
+                            <select name="packageid" class="form-select" required>
+                                <option value="">-----Select Packages-----</option>
+                                {% for p in pack %}
+                                    <option value="{{p.packageid}}">{{p.packagename}}</option>
+                                {% endfor %}
+                            </select>
+                            <!-- Package alert message -->
+                            <div id="packageAlertMessage" style="color: red; display: none; font-size: 0.9rem; margin-top: 5px;">
+                                Please select a Package.
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Channel Name</th>
+                        <td>
+                            <div class="form-check">
+                                {% for c in channel %}
+                                    <div class="mb-2">
+                                        <input type="checkbox" name="channelid" value="{{c.channelid}}" class="form-check-input" id="channel-{{c.channelid}}">
+                                        <label for="channel-{{c.channelid}}" class="form-check-label">{{c.channelname}}</label>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            <!-- Channel alert message -->
+                            <div id="channelAlertMessage" style="color: red; display: none; font-size: 0.9rem; margin-top: 5px;">
+                                Please select at least one channel.
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th></th>
+                        <td>
+                            <button type="submit"
+                                onclick="showSubmitAlert(event)"
+                                class="btn btn-primary"
+                                style="display: inline-flex; align-items: center; gap: 5px; text-decoration: none; color: #05c5ff; padding: 10px 15px; border-radius: 5px; background-color:#3639f3; transition: background-color 0.3s ease; border: none;"
+                                onmousedown="this.style.backgroundColor='#128612'; this.style.color='white';"
+                                onmouseover="this.style.backgroundColor='#05c5ff'; this.style.color='#3639f3';"
+                                onmouseout="this.style.backgroundColor='#3639f3'; this.style.color='#05c5ff';">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 16.2l-3.5-3.5L4 14.3 9 19.3 20 8.3l-1.5-1.5z"></path>
+                                </svg>
+                                <b>SUBMIT</b>
+                            </button>
+                            <button type="reset"
+                                     class="btn btn-primary"
+                                     style="display: inline-flex; align-items: center; gap: 5px; text-decoration: none; color: #05c5ff; padding: 10px 15px; border-radius: 5px; background-color:#3639f3 ; transition: background-color 0.3s ease; border: none;"
+                                     onmousedown="this.style.backgroundColor='#c2c3d8'; this.style.color='white';"
+                                     onmouseover="this.style.backgroundColor='#05c5ff'; this.style.color='#3639f3';"
+                                     onmouseout="this.style.backgroundColor='#3639f3'; this.style.color='#05c5ff';">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c4.41 0 8.14-2.86 9.44-6.9h-2.18c-1.11 3.03-4.08 5.2-7.26 5.2-4.41 0-8-3.59-8-8s3.59-8 8-8c3.74 0 6.85 2.55 7.74 6h-5.24l4.58 4.58 0.03-0.03 4.58-4.58h-6.36C20 6.48 16.62 2 12 2z"></path>
+                                </svg>
+                                <b>RESET</b>
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </div>
+</main>
+
+<!-- Custom Alert Modal -->
+<div id="customAlertModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 1000;">
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; padding: 20px; width: 400px; text-align: center; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);">
+        <h4 id="customAlertMessage" style="font-family: 'Poppins', sans-serif; color: #110a0a;">Do you want to proceed?</h4>
+        <div style="margin-top: 20px;">
+            <a id="customAlertConfirm" href="#" class="btn btn-primary">Yes</a>
+            <button onclick="hideCustomAlert()" class="btn btn-danger">No</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function showSubmitAlert(event) {
+  event.preventDefault(); // Prevent form submission
+
+  const form = document.getElementById('packageForm');
+
+  // Validate Package Name (select)
+  const packageName = form.querySelector('select[name="packageid"]');
+  const packageAlertMessage = document.getElementById('packageAlertMessage');
+  if (!packageName.value) {
+    // Show alert message for Package Name
+    packageAlertMessage.style.display = 'block';
+    packageName.focus(); // Focus on the Package Name field
+    return; // Prevent form submission
+  } else {
+    packageAlertMessage.style.display = 'none'; // Hide alert if package is selected
+  }
+
+  // Validate Channel Selection (checkboxes)
+  const checkboxes = form.querySelectorAll('input[name="channelid"]:checked');
+  const channelAlertMessage = document.getElementById('channelAlertMessage');
+  if (checkboxes.length === 0) {
+    // Show alert message for Channel Name
+    channelAlertMessage.style.display = 'block';
+    return; // Prevent form submission
+  } else {
+    channelAlertMessage.style.display = 'none'; // Hide alert if channels are selected
+  }
+
+  // Show the custom confirmation alert
+  if (form.checkValidity()) {
+    document.getElementById('customAlertMessage').innerText = 'Do you want to submit these channels in the selected Package?';
+    document.getElementById('customAlertModal').style.display = 'block';
+
+    // Handle the confirm button click
+    document.getElementById('customAlertConfirm').onclick = function () {
+      form.submit(); // Submit the form if confirmed
+      hideCustomAlert(); // Hide the modal
+    };
+  } else {
+    form.reportValidity(); // Trigger browser's default validation
+  }
+}
+
+function hideCustomAlert() {
+  document.getElementById('customAlertModal').style.display = 'none';
+}
+
+function showCustomAlert(action, url) {
+  const message = action === 'view' ? 'Do you want to view all the channels in packages?' : 'Action not defined.';
+  document.getElementById('customAlertMessage').innerText = message;
+  document.getElementById('customAlertConfirm').onclick = function () {
+    window.location.href = url;
+  };
+  document.getElementById('customAlertModal').style.display = 'block';
+}
+</script>
+
+{% include 'admin/footer.html' %}

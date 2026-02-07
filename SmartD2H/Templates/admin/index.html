@@ -1,0 +1,174 @@
+{% load static %}
+{% include 'admin/header.html' %}
+<br><br><br>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .chart-row {
+            display: flex;
+            justify-content: flex-end; /* Align charts to the right */
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .chart-container {
+            flex: 1;
+            min-width: 300px;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        canvas {
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
+    <style>
+        h1 {
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #3639f3, #2196f3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+            padding: 10px 0;
+        }
+    </style>
+    <style>
+        h2 {
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #333;
+            background: linear-gradient(90deg, #ff5722, #ffc107);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #ff5722;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+
+    <!-- Charts Row -->
+    <div class="chart-row">
+        <!-- Monthly Payments Line Chart -->
+        <div class="chart-container">
+            <h2>Monthly Details of Payments</h2>
+            <canvas id="paymentChart" width="600" height="300"></canvas>
+        </div>
+
+        <!-- Recharge Distribution Pie Chart -->
+        <div class="chart-container">
+            <h2>Package Recharge Percentage </h2>
+            <canvas id="rechargePieChart" width="400" height="400"></canvas>
+        </div>
+    </div>
+
+    <script>
+        // Line Chart: Monthly Payments
+        const lineLabels = {{ months|safe }};
+    
+        // Predefined color palette
+        const colorPalette = [
+            'rgba(255, 99, 132, 1)',  // Red
+            'rgba(54, 162, 235, 1)',  // Blue
+            'rgba(255, 206, 86, 1)',  // Yellow
+            'rgba(75, 192, 192, 1)',  // Green
+            'rgba(153, 102, 255, 1)', // Purple
+            'rgba(255, 159, 64, 1)',  // Orange
+            'rgba(99, 255, 222, 1)',  // Aqua
+            'rgba(200, 200, 200, 1)'  // Gray
+        ];
+    
+        const lineDatasets = [
+            {% for package, values in formatted_data.items %}
+            {
+                label: "{{ package }}",
+                data: {{ values|safe }},
+                borderColor: colorPalette[{{ forloop.counter0 }} % colorPalette.length],
+                backgroundColor: colorPalette[{{ forloop.counter0 }} % colorPalette.length].replace('1)', '0.2)'), // Transparent background
+                borderWidth: 2,
+                pointBackgroundColor: colorPalette[{{ forloop.counter0 }} % colorPalette.length],
+                tension: 0.4,
+                fill: true
+            },
+            {% endfor %}
+        ];
+    
+        const lineConfig = {
+            type: 'line',
+            data: { labels: lineLabels, datasets: lineDatasets },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: { mode: 'index', intersect: false },
+                },
+                scales: {
+                    x: { title: { display: true, text: 'Months' } },
+                    y: { title: { display: true, text: 'Payment Amount' }, beginAtZero: true },
+                },
+            },
+        };
+    
+        const lineCtx = document.getElementById('paymentChart').getContext('2d');
+        new Chart(lineCtx, lineConfig);
+    </script>
+    
+        <script>
+        // Pie Chart: Recharge Distribution
+        const pieLabels = {{ labels|safe }};
+        const pieData = {
+            labels: pieLabels,
+            datasets: [{
+                data: {{ recharge_data|safe }},
+                backgroundColor: ['#FF5733', '#3498DB', '#2ECC71', '#F1C40F', '#9B59B6'],
+                hoverOffset: 10,
+            }],
+        };
+
+        const pieConfig = {
+            type: 'pie',
+            data: pieData,
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: { enabled: true },
+                },
+            },
+        };
+
+        const pieCtx = document.getElementById('rechargePieChart').getContext('2d');
+        new Chart(pieCtx, pieConfig);
+    </script>
+</body>
+</html>
+
+{% include 'admin/footer.html' %}

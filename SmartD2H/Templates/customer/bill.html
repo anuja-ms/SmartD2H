@@ -1,0 +1,185 @@
+{% include "customer/header.html" %}
+<br><br><br>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="receipt-main col-xs-12 col-sm-10 col-md-8" id="bill-content">
+            <div class="row">
+                <div class="receipt-header">
+                    <div class="col-xs-6 col-sm-6 col-md-6">
+                        <!-- Add content if needed -->
+                    </div>
+                    <div class="col-xs-6 col-sm-6 col-md-6 text-right">
+                        <div class="receipt-right">
+                            <h5 style="padding-right: 598px"></h5>
+                            <h5>SmartD2H</h5>
+                            <p>+91 9045789241 <i class="fa fa-phone"></i></p>
+                            <p>smartd2h@gmail.com <i class="fa fa-envelope-o"></i></p>
+                            <p>India <i class="fa fa-location-arrow"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="receipt-header receipt-header-mid">
+                    <div class="col-xs-8 col-sm-8 col-md-8 text-left">
+                        <div class="receipt-right">
+                            <h5>{{payment.rechargeid.customerid.customername}}</h5>
+                            <p><b>Mobile :</b> {{payment.rechargeid.customerid.contactnumber}}</p>
+                            <p><b>Email :</b> {{payment.rechargeid.customerid.email}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-4 col-sm-4 col-md-4 text-right">
+                    </div>
+                </div>
+            </div>
+            <div>
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <td class="col-md-9">Package</td>
+                            <td class="col-md-3"><i class="fa fa-inr"></i>{{payment.rechargeid.packageid.packagename}}</td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-9">Start Date</td>
+                            <td class="col-md-3"><i class="fa fa-inr"></i>{{payment.rechargeid.startdate}}</td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-9">End Date</td>
+                            <td class="col-md-3"><i class="fa fa-inr"></i>{{payment.rechargeid.enddate}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-right"><h2><strong>Amount: </strong></h2></td>
+                            <td class="text-left text-danger"><h2><strong><i class="fa fa-inr"></i>{{payment.amount}}/-</strong></h2></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="row">
+                <div class="receipt-header receipt-header-mid receipt-footer">
+                    <div class="col-xs-8 col-sm-8 col-md-8 text-left">
+                        <div class="receipt-right">
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="col-xs-4 col-sm-4 col-md-4">
+                        <div class="receipt-left">
+                            <!-- Add content if needed -->
+                        </div>
+                         <!-- Download Button -->
+    <div class="text-center">
+        <button class="btn btn-primary" onclick="downloadBill()">Download Bill</button>
+    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+</div>
+
+<style>
+    body {
+        background-color: rgb(27, 15, 10); /* Page background remains black */
+        margin-top: 20px;
+        color: white; /* Text color set to white for contrast */
+    }
+
+    .receipt-main {
+        background: white; /* Card background set to white */
+        border-bottom: 12px solid #333333;
+        border-top: 12px solid #9f181c;
+        margin-top: 50px;
+        margin-bottom: 50px;
+        padding: 40px 30px !important;
+        position: relative;
+        box-shadow: 0 1px 21px #0a0a0a;
+        color: #333333; /* Text color inside the card is dark for readability */
+        font-family: open sans;
+    }
+
+    .receipt-header-mid .receipt-left h1 {
+        font-weight: 100;
+        margin: 34px 0 0;
+        text-align: right;
+        text-transform: uppercase;
+    }
+
+    .receipt-header-mid {
+        margin: 24px 0;
+        overflow: hidden;
+    }
+
+    .receipt-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+
+    .receipt-left {
+        padding: 10px;
+    }
+
+    .receipt-right {
+        padding: -2px;
+    }
+
+    .text-left {
+        text-align: left;
+    }
+
+    .text-right {
+        text-align: right;
+    }
+
+    .container {
+        margin-left: 50px;
+    }
+
+    .table-bordered {
+        border: 1px solid #444; /* Darker border for the table */
+    }
+
+    .receipt-right h5 {
+        font-size: 16px;
+        font-weight: bold;
+        margin: 0 0 7px 0;
+    }
+
+    .receipt-right p {
+        font-size: 12px;
+        margin: 0px;
+    }
+
+    .receipt-main td {
+        padding: 9px 20px !important;
+    }
+
+    .receipt-main th {
+        padding: 13px 20px !important;
+    }
+
+    .receipt-main td {
+        font-size: 13px;
+        font-weight: initial !important;
+    }
+
+    .receipt-main td h2 {
+        font-size: 20px;
+        font-weight: 900;
+        margin: 0;
+        text-transform: uppercase;
+    }
+</style>
+
+<script>
+function downloadBill() {
+    var printContent = document.getElementById('bill-content').innerHTML; // Select bill content
+    var originalContent = document.body.innerHTML;
+
+    document.body.innerHTML = printContent; // Show only bill content
+    window.print(); // Open print dialog
+    document.body.innerHTML = originalContent; // Restore original page
+}
+</script>
+
+{% include "customer/footer.html" %}

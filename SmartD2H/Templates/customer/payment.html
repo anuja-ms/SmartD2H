@@ -1,0 +1,162 @@
+{% load static %}
+{% include 'customer/header.html' %}<br><br><br>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking</title>
+  <style>
+    /* Basic reset for form styling */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: black;
+      padding: 30px;
+    }
+
+    /* Card styling */
+    .card {
+      margin: 30px auto;
+      padding: 40px;
+      max-width: 800px;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-title {
+      font-size: 28px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    /* Form control styling */
+    .form-control {
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      padding: 15px;
+      width: 100%;
+      font-size: 16px;
+      margin-bottom: 20px;
+      transition: border-color 0.3s;
+    }
+
+    .form-control:focus {
+      border-color: #4CAF50;
+      outline: none;
+    }
+
+    .form-label {
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    /* Row layout */
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    /* Button styling */
+    .btn {
+      padding: 14px 30px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      max-width: 200px;
+    }
+
+    .btn-primary {
+      background-color: red;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #45a049;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .card {
+        padding: 20px;
+        margin: 10px;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h5 class="card-title">Pay Now</h5>
+
+    <form method="post" action="">
+      {% csrf_token %}
+      <input type="hidden" name="enddate" id="enddate" value="{{ request.session.enddate }}">
+
+      <div class="row">
+        <label for="name" class="form-label col-sm-3">Account Holder Name</label>
+        <div class="col-sm-9">
+          <input type="text" class="form-control" id="name" name="namee" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="card_number" class="form-label col-sm-3">Card Number</label>
+        <div class="col-sm-9">
+          <input type="text" class="form-control" id="card_number" name="card_number" 
+            pattern="\d{16}" title="Card number must be 16 digits." required>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="expire_date" class="form-label col-sm-3">Expire Date</label>
+        <div class="col-sm-9">
+          <input type="month" class="form-control" id="expire_date" name="expire_date" 
+            min="{{ today|date:'Y-m' }}" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="cvv" class="form-label col-sm-3">CVV</label>
+        <div class="col-sm-9">
+          <input type="text" class="form-control" id="cvv" name="cvv" 
+            pattern="\d{3}" title="CVV must be 3 digits." required>
+        </div>
+      </div>
+
+      <div class="button-container">
+        <button type="submit" class="btn btn-primary">Pay ₹ {{ package.amount }}</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      var today = new Date();
+      var yyyy = today.getFullYear();
+      var mm = String(today.getMonth() + 1).padStart(2, '0'); // January is 0!
+
+      // Set min attribute for expiry date in month-year format
+      document.getElementById("expire_date").setAttribute("min", yyyy + '-' + mm);
+    });
+  </script>
+</body>
+</html>
+{% include 'customer/footer.html' %}

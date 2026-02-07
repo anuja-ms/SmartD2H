@@ -1,0 +1,118 @@
+{% load static %}
+{% include 'guest/header.html' %}
+ <!-- Portfolio Section -->
+
+    
+    <style>
+      body {
+          background-color: black; /* Set background color to black */
+          color: white; /* Text color for visibility */
+      }
+    
+      .section-title h2 {
+          color: white; /* Set section title color to white */
+      }
+    
+      .section-title p {
+          color: white; /* Set description text color to white */
+      }
+    
+      .portfolio-item {
+          background-color: #333; /* Dark background for portfolio items */
+          border-radius: 8px; /* Optional: rounded corners */
+          overflow: hidden;
+      }
+    
+      .portfolio-info {
+          padding: 20px;
+          background-color: #444; /* Dark background for info box */
+          border-radius: 5px; /* Optional: rounded corners for info box */
+          color: white; /* Set text color to white for portfolio info */
+      }
+    
+      .portfolio-info h4 {
+          color: white; /* Set price text color to white */
+      }
+    
+      .btn-primary {
+          background-color: #007bff; /* Primary button color */
+          border-color: #007bff;
+      }
+    
+      .details-link {
+          color: #007bff; /* Set link color to match primary color */
+      }
+    
+      .details-link i {
+          font-size: 1.5rem;
+      }
+    
+      .portfolio-content img {
+          border-radius: 8px; /* Optional: rounded corners for images */
+      }
+    
+      .isotope-container {
+          margin-top: 20px;
+      }
+    
+      .isotope-item {
+          transition: transform 0.3s ease-in-out;
+      }
+    
+      .isotope-item:hover {
+          transform: scale(1.05); /* Slight scale effect on hover */
+      }
+    </style>
+    
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+      <h2>Packages</h2>
+      <p>CHECK OUR PACKAGES</p>
+    </div><!-- End Section Title -->
+    <div class="container">
+      <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+      
+        <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
+          {% for pack in package %}
+          <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+            <div class="portfolio-content h-100">
+              <img src="/images/pac.webp" class="img-fluid" alt="">
+              <div class="portfolio-info"  style="text-align: center;">
+                <h4 style="width: 100px;">$.{{pack.amount}}</h4>
+
+               
+                <p>{{pack.packagename}} is for {{pack.days}} days</p>
+                
+                <div style="position: relative; height: 100%;">
+                  <a href="" onclick="return confirm('please login')" class="btn btn-primary text-white rounded-pill py-2 px-4" style="box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3); text-decoration: none; position: absolute; bottom: 160px; left: 50%; transform: translateX(-50%);">
+                      Recharge Now
+                  </a>
+              </div>
+              
+                <a href="{% url 'viewpackagechannel' id=pack.packageid %}" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+               
+              </div>
+              
+            </div>
+          </div><!-- End Portfolio Item -->
+        {% endfor %}
+        </div><!-- End Portfolio Container -->
+      </div>
+    </div>
+  </section><!-- /Portfolio Section -->
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <!-- Preloader -->
+  <div id="preloader"></div>
+  <!-- Vendor JS Files -->
+  <script src="{% static 'guest/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'guest/assets/vendor/php-email-form/validate.js' %}"></script>
+  <script src="{% static 'guest/assets/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'guest/assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'guest/assets/vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'guest/assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+  <script src="{% static 'guest/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js' %}"></script>
+  <script src="{% static 'guest/assets/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+  <!-- Main JS File -->
+  <script src="{% static 'guest/assets/js/main.js' %}"></script>
+  {% include 'guest/footer.html' %}
